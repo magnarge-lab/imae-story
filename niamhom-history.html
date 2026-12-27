@@ -339,6 +339,12 @@ body.lang-th .closing-txt{
 }
 
 </style>
+<link rel="stylesheet" href="assets/imae-rose-atmosphere.css" id="imae-rose-theme" media="not all">
+<script>
+(function(){var t='green';try{if(localStorage.getItem('imaeSiteTheme')==='rose')t='rose'}catch(_){}document.documentElement.dataset.imaeTheme=t;document.getElementById('imae-rose-theme').media=t==='rose'?'all':'not all';})();
+</script>
+<link rel="stylesheet" href="assets/theme-switch.css">
+<script src="assets/theme-switch.js" defer></script>
 </head>
 <body>
 <div class="isan"></div>
@@ -351,6 +357,7 @@ body.lang-th .closing-txt{
       <a href="#" style="color:var(--cream)">Niamhom</a>
       <a href="imae-os.html">Imae OS</a>
       <a href="index.html#contact">Contact</a>
+      <button class="imae-theme-toggle" id="imae-theme-toggle" type="button" aria-pressed="false" aria-label="Switch to Rose Beige"><span>Rose Beige</span></button>
       <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch language">ไทย</button>
     </div>
   </div>
