@@ -1,0 +1,96 @@
+/* Preserve the original Imae narrative structure, fades and textile artwork.
+   Colour only: muted rose-beige centre, shadowed edges, ivory text. */
+:root{
+  --bg:#4d3d3b; --bg2:#5e4b48; --panel:#654f4b;
+  --cream:#F5F0E4; --soft:#F5F0E4; --green:#bd9a83; --green-l:#e7d3bf;
+  --gold:#ebcc9e; --muted:#eadbd2; --dim:#8c716b; --border:rgba(245,240,228,.22);
+  --textile:url("original-sin.png"); --tint:url("textile-tint.svg#champagne");
+  --imae-ambient:radial-gradient(ellipse 70% 85% at 50% 41%,#937a74 0%,#826964 36%,#5c4846 73%,#332b2a 100%);
+}
+html{background:#332b2a;scroll-padding-top:110px}
+body{
+ background:var(--imae-ambient) fixed center/100vw 100vh no-repeat!important;
+ color:var(--cream);
+}
+body :is(.hero,.origin-section,.mission,.pathways-section,.grandma-full-section,.principle,.withheld,.final){background:transparent!important}
+body .nav{background:rgba(53,42,41,.78);border-color:rgba(245,240,228,.13)}
+body .nav-links a,body .lang-toggle{color:var(--cream);border-color:transparent}
+body .lang-toggle{border-color:rgba(245,240,228,.42);background:rgba(45,36,35,.18)}
+body .nav-logo,body .hero-logo,body .contact-logo-img{
+ filter:brightness(0) invert(.94) sepia(.18) drop-shadow(0 3px 12px rgba(0,0,0,.20))!important;
+ mix-blend-mode:normal;
+}
+body .closing-logo{filter:grayscale(1) brightness(1.5) sepia(.18);mix-blend-mode:screen}
+body::before{
+ background-image:var(--textile);background-size:cover;background-position:center;
+ filter:var(--tint);mix-blend-mode:screen;opacity:.18;
+}
+body .isan{background-image:var(--textile);filter:var(--tint);opacity:.25}
+body :is(.body,.origin-copy,.origin-thai,.origin-caption,.pathways-intro,.pathway-card p,.mission-body,
+.contact-intro,.contact-role,.contact-item,.contact-item span,.contact-address,.lede,.thai-note,.problem-item,
+.card p,.step-card p,.care-platform p,.final p,.leaf-source,.leaf-note,.grandma-full-caption,.story-art-quote){
+ color:var(--cream)!important;
+}
+body :is(.hero-sub,.ch-thai,.scent-sub,.closing-tag,.pathways-contact,.footer,.sense){color:var(--muted)!important}
+body :is(.hero-eyebrow,.ch-num,.kicker,.origin-kicker,.closing-ch,.mission-eye,.pathways-kicker,.scent-label,.contact-kicker,.eyebrow,.sec-label,.scent-name,.grandma-full-caption span){color:var(--green-l)!important}
+body :is(.hero-eyebrow,.origin-kicker,.ch-num,.mission-eye,.closing-ch,.scent-label,.pathways-kicker,.hero-sub,.origin-copy,
+.origin-thai,.mission-body,.body,.grandma-full-caption,.senses,.closing-tag,.ch-thai,.scent-name,.scent-sub){
+ background:none!important;box-shadow:none!important;
+ text-shadow:0 1px 6px rgba(40,29,28,.36);
+}
+body .origin-section::before,body .origin-section::after{background:none!important}
+body .origin-visual::before{background:none!important;border:none!important;box-shadow:none!important}
+body .origin-visual{background:none!important;border:0!important;box-shadow:none!important}
+body .grandma-full-section{border:0!important;isolation:auto}
+body .grandma-full-section::before,body .grandma-full-section::after{display:none!important;content:none!important}
+body .grandma-full-img{mix-blend-mode:screen!important;display:block!important;filter:none!important}
+body .grandma-full-caption{background:none!important;box-shadow:none!important;border:0!important}
+body .pathway-card,body .scent,body .promise,body .panel,body .card,body .step-card,body .hero-card{
+ background:rgba(52,39,38,.23);border-color:var(--border);
+}
+body .contact-section{
+ background:radial-gradient(ellipse at 50% 45%,rgba(147,122,116,.12),rgba(55,44,43,.28))!important;
+}
+body .contact-section::before{background:none!important}
+body .contact-card{background:rgba(56,43,41,.42);border-color:var(--border)}
+body .contact-intro{background:none;border:0;padding:0;box-shadow:none;backdrop-filter:none}
+body :is(.cta-link,.btn,.cta){background:rgba(54,42,41,.34);border-color:rgba(245,240,228,.44)}
+body :is(.cta-link,.btn,.cta):hover{background:rgba(245,240,228,.09);border-color:var(--cream)}
+body :is(.pq,.sense,.quote){border-color:rgba(245,240,228,.34)}
+body .hero-cta{display:flex;justify-content:center;flex-wrap:wrap;gap:.8rem}
+body a:focus-visible,body button:focus-visible,body video:focus-visible{outline:2px solid var(--cream);outline-offset:4px}
+@media(max-width:760px){
+  html{scroll-padding-top:126px}
+  body{background:radial-gradient(ellipse at 50% 35%,#937a74 0%,#78605d 55%,#463735 100%) fixed center/100vw 100vh no-repeat!important}
+  body::before{background-size:auto 100%;opacity:.16}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .reveal,.scent,.div,.products-strip{opacity:1!important;transform:none!important;transition:none!important}
+ .hero-logo,.hero-eyebrow,.hero-title,.hero-rule,.hero-sub,.hero-cta,.hero-scroll{opacity:1!important;animation:none!important}
+}
+/* The portrait is originally black-backed art. Let its black pixels disappear
+   through the same screen blend used by the original site, without altering the art. */
+body .story{z-index:auto!important;isolation:auto}
+body .grandma-full-section{mix-blend-mode:screen!important;scroll-margin-top:20px}
+body .grandma-full-section.on{transform:none!important}
+body .grandma-full-img{mix-blend-mode:normal!important}
+
+/* Final cross-page palette sweep: eliminate remaining legacy forest-green
+   surfaces and UI accents, retaining true botanical image colours. */
+body :is(.info-card,.step,.step-card,.panel,.card,.pathway-card,.hero-card,.withheld-box,.redacted-list span){
+ background:rgba(52,39,38,.31)!important;
+ border-color:rgba(245,240,228,.22)!important;
+}
+body :is(.info-card,.step,.step-card,.card) :is(p,h3,h4,small),
+body :is(.hero-thai,.leaf-source,.leaf-source a,.problem-item,.redacted-list span){color:var(--cream)!important}
+body :is(.step-no,.pathway-no,.sec-label,.status,.leaf-label){color:var(--green-l)!important}
+body .step-no{background:none!important;box-shadow:none!important}
+body .leaf-photo-frame{background:rgba(52,39,38,.35)!important}
+body .leaf-photo-frame::after{background:linear-gradient(180deg,rgba(52,39,38,.02),rgba(52,39,38,.16))!important}
+body .hero::before,body .hero::after{background:radial-gradient(ellipse at center,rgba(231,211,191,.08),transparent 72%)!important}
+body .pathway-card::before{background:radial-gradient(ellipse at center,rgba(231,211,191,.08),transparent 68%)!important}
+body .pathway-card:hover{background:rgba(52,39,38,.48)!important;border-color:rgba(245,240,228,.48)!important}
+body :is(.lang-toggle,.cta-link,.btn,.cta):hover{background:rgba(245,240,228,.1)!important;border-color:var(--cream)!important}
+body :is(.nav-links a,.contact-item a,.pathways-contact a,.quote,.promise,.sense,.pq,.scent,.leaf-photo-frame,.status){border-color:rgba(245,240,228,.28)!important}
+body .scent{background:rgba(52,39,38,.2)!important}

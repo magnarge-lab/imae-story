@@ -1,0 +1,35 @@
+/* A quiet, accessible two-palette switch; original heritage green stays the default. */
+html{scroll-padding-top:160px}
+.imae-theme-toggle{
+ display:inline-flex;align-items:center;justify-content:center;gap:.45rem;
+ min-height:31px; padding:.28rem .56rem;max-width:100%;
+ color:var(--cream);background:none;border:1px solid currentColor;
+ border-color:color-mix(in srgb,currentColor 35%,transparent);
+ font-family:'Lora','Noto Serif Thai',Georgia,serif;font-size:.61rem;letter-spacing:.05em;cursor:pointer;
+}
+.imae-theme-toggle:hover{background:rgba(245,240,228,.10)}
+.imae-theme-toggle:focus-visible{outline:2px solid var(--cream);outline-offset:4px}
+.imae-theme-toggle::before{content:"";width:.72rem;height:.72rem;flex:none;border:1px solid rgba(245,240,228,.7);border-radius:50%;background:#937a74}
+html[data-imae-theme="rose"] .imae-theme-toggle::before{background:#24422b}
+html[data-imae-theme="green"] .film-frame{background:rgba(6,18,10,.5);border-color:rgba(212,232,204,.32)}
+html[data-imae-theme="green"] .film-play{background:rgba(12,30,17,.45);border-color:rgba(109,178,133,.55)}
+html[data-imae-theme="green"] .film-play:hover{background:rgba(109,178,133,.15)}
+html[data-imae-theme="green"] .film-description{color:var(--cream);text-shadow:none}
+html[data-imae-theme="green"] .film-caption{color:#b6d1bd}
+html[data-imae-theme="green"] .film-frame video{background:#102817}
+html[data-imae-theme="green"] .film-section{background:radial-gradient(ellipse 90% 76% at 50% 40%,#142c1b 0%,var(--bg) 74%)}
+html[data-imae-theme="green"] .grandma-full-section{background:transparent!important;mix-blend-mode:screen!important;border:0!important}
+html[data-imae-theme="green"] .grandma-full-section::before,html[data-imae-theme="green"] .grandma-full-section::after{display:none!important}
+html[data-imae-theme="green"] .grandma-full-section.on{transform:none!important}
+html[data-imae-theme="green"] .grandma-full-img{mix-blend-mode:normal!important}
+html[data-imae-theme="green"] .story{z-index:auto!important;isolation:auto}
+@media(max-width:820px){
+ html{scroll-padding-top:165px}
+ .imae-theme-toggle{min-height:40px;font-size:.68rem}
+ .nav-links{gap:.65rem;align-items:center}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .reveal,.scent,.div,.products-strip{opacity:1!important;transform:none!important;transition:none!important}
+ .hero-logo,.hero-eyebrow,.hero-title,.hero-rule,.hero-sub,.hero-cta,.hero-scroll{opacity:1!important;animation:none!important}
+}
